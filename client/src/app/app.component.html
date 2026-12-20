@@ -1,0 +1,28 @@
+<main class="shell">
+  <header><div><p class="eyebrow">IT OPERATIONS</p><h1>AssetTrack</h1><p class="sub">Keep company equipment organised.</p></div><span class="count">{{ total }} assets</span></header>
+  <p class="notice" *ngIf="message">{{ message }}</p>
+  <section class="panel">
+    <h2>Add an asset</h2>
+    <form (ngSubmit)="addAsset()">
+      <label>Asset tag<input name="tag" [(ngModel)]="newAsset.assetTag" required placeholder="LT-1042"></label>
+      <label>Asset name<input name="name" [(ngModel)]="newAsset.name" required placeholder="Dell Latitude"></label>
+      <label>Category<select name="category" [(ngModel)]="newAsset.category"><option>Laptop</option><option>Monitor</option><option>Phone</option><option>Other</option></select></label>
+      <button type="submit">Add asset</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h2>Assign equipment</h2>
+    <div class="assign">
+      <label>Asset<select [(ngModel)]="selectedAsset"><option [ngValue]="0">Choose an asset</option><option *ngFor="let a of assets" [ngValue]="a.id">{{a.assetTag}} — {{a.name}}</option></select></label>
+      <label>Employee<select [(ngModel)]="selectedEmployee"><option [ngValue]="0">Choose an employee</option><option *ngFor="let e of employees" [ngValue]="e.id">{{e.name}}</option></select></label>
+      <button [disabled]="!selectedAsset || !selectedEmployee" (click)="assign()">Assign</button>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="list-head"><h2>Inventory</h2><span *ngIf="loading">Loading…</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Asset</th><th>Category</th><th>Status</th></tr></thead>
+      <tbody><tr *ngFor="let asset of assets"><td><strong>{{asset.name}}</strong><small>{{asset.assetTag}}</small></td><td>{{asset.category}}</td><td><span class="status" [class.assigned]="asset.status === 'Assigned'">{{asset.status}}</span></td></tr>
+      <tr *ngIf="!loading && assets.length === 0"><td colspan="3" class="empty">No assets on this page.</td></tr></tbody></table></div>
+    <footer><span>Page {{page}} of {{pageCount}}</span><div><button class="secondary" [disabled]="page===1" (click)="changePage(page-1)">Previous</button><button class="secondary" [disabled]="page===pageCount" (click)="changePage(page+1)">Next</button></div></footer>
+  </section>
+</main>
